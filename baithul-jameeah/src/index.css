@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply font-body text-steel-800 bg-white antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  @apply font-display;
+}
+
+::selection {
+  @apply bg-signal-500/30 text-navy-900;
+}
+
+/* Focus visibility for accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #F2660D;
+  outline-offset: 2px;
+}
+
+@layer components {
+  .container-page {
+    @apply max-w-7xl mx-auto px-5 sm:px-8 lg:px-10;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase text-signal-500;
+  }
+
+  .section-heading {
+    @apply text-3xl sm:text-4xl lg:text-[2.75rem] font-display font-bold text-navy-900 leading-tight;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-signal-500 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:bg-signal-600 hover:shadow-lg hover:-translate-y-0.5;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border-2 border-white/70 px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-white hover:text-navy-900 hover:-translate-y-0.5;
+  }
+
+  .btn-outline-navy {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border-2 border-navy-900 px-6 py-3 text-sm font-semibold text-navy-900 transition-all duration-300 hover:bg-navy-900 hover:text-white hover:-translate-y-0.5;
+  }
+
+  .card {
+    @apply rounded-2xl bg-white shadow-[0_2px_20px_rgba(11,36,54,0.08)] transition-all duration-300 hover:shadow-[0_12px_36px_rgba(11,36,54,0.14)] hover:-translate-y-1;
+  }
+}
+
+/* Marquee for client logos */
+.marquee-track {
+  animation: marquee 28s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
